@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'reac
 import {
   AlertCircle,
   CheckCircle2,
+  Coffee,
   Eraser,
   FilePlus2,
   Highlighter,
@@ -162,10 +163,11 @@ export function EditorShell({
     };
   }, [document?.id, document?.revision, document?.kind]);
 
-  // Clear transient status toast after 3.5s
+  // Clear transient status toast (keep export/download notices visible slightly longer for tip link)
   useEffect(() => {
     if (!statusNotice) return;
-    const timer = window.setTimeout(() => setStatusNotice(null), 3500);
+    const isExportToast = /downloaded|exported/i.test(statusNotice);
+    const timer = window.setTimeout(() => setStatusNotice(null), isExportToast ? 6500 : 3500);
     return () => window.clearTimeout(timer);
   }, [statusNotice]);
 
@@ -548,9 +550,20 @@ export function EditorShell({
           {(combinedError || statusNotice) && (
             <div className="pointer-events-none absolute top-14 right-5 z-20 flex flex-col gap-2">
               {statusNotice && (
-                <div className="pointer-events-auto flex items-center gap-2 rounded-lg border border-[#1D6F52]/30 bg-[#FBF9F4]/95 px-3.5 py-2 text-xs font-medium text-[#175740] shadow-md backdrop-blur-xs dark:border-[#6EE7B7]/30 dark:bg-[#191816]/95 dark:text-[#A7F3D0]">
+                <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-lg border border-[#1D6F52]/30 bg-[#FBF9F4]/95 px-3.5 py-2 text-xs font-medium text-[#175740] shadow-md backdrop-blur-xs dark:border-[#6EE7B7]/30 dark:bg-[#191816]/95 dark:text-[#A7F3D0]">
                   <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                   <span>{statusNotice}</span>
+                  {/downloaded|exported/i.test(statusNotice) && (
+                    <a
+                      href="https://buymeacoffee.com/hardiksolanki"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-1 inline-flex items-center gap-1 rounded-full border border-[#D97706]/40 bg-[#FEF3C7] px-2 py-0.5 text-[11px] font-semibold text-[#92400E] transition-colors hover:bg-[#FDE68A] dark:border-[#F59E0B]/40 dark:bg-[#F59E0B]/15 dark:text-[#FCD34D] dark:hover:bg-[#F59E0B]/25"
+                    >
+                      <Coffee className="h-3 w-3" />
+                      <span>Buy me a coffee</span>
+                    </a>
+                  )}
                 </div>
               )}
               {combinedError && document && (

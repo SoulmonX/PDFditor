@@ -1,5 +1,7 @@
-import { FolderOpen, Moon, Sun } from 'lucide-react';
+import { Coffee, FolderOpen, Moon, Sun } from 'lucide-react';
 import type { WorkspaceMode } from '../types/document';
+
+const BUY_ME_A_COFFEE_URL = 'https://buymeacoffee.com/hardiksolanki';
 
 interface TopToolbarProps {
   mode: WorkspaceMode;
@@ -122,6 +124,17 @@ export function TopToolbar({
           <span className="h-1.5 w-1.5 rounded-full bg-[#1D6F52] dark:bg-[#6EE7B7]" />
           LOCAL · 0 KB SENT
         </div>
+
+        <a
+          href={BUY_ME_A_COFFEE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Support PDFditor on Buy Me a Coffee"
+          className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#D97706]/35 bg-[#FEF3C7]/75 px-3 text-xs font-semibold text-[#92400E] transition-colors hover:border-[#D97706] hover:bg-[#FDE68A] dark:border-[#F59E0B]/35 dark:bg-[#F59E0B]/12 dark:text-[#FCD34D] dark:hover:border-[#F59E0B] dark:hover:bg-[#F59E0B]/20"
+        >
+          <Coffee className="h-3.5 w-3.5 shrink-0" />
+          <span className="hidden md:inline">Buy me a coffee</span>
+        </a>
 
         <button
           type="button"
